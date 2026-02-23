@@ -1,0 +1,113 @@
+═══════════════════════════════════════════════════════════════
+ DOKUMENTASI ALGORITMA UTAMA
+ Praktikum Aritmatika - soal0.py, soal2.py, soal3.py, soal4.py
+═══════════════════════════════════════════════════════════════
+
+HALAMAN 1 - RINGKASAN PROGRAM
+==============================
+
+1. soal0.py — Kalkulator Aritmatika
+------------------------------------
+Tujuan: Membuat kalkulator yang bisa melakukan operasi dasar, ilmiah, dan ekspresi berantai.
+
+Algoritma Utama:
+- Operasi Dasar: Menggunakan fungsi terpisah (tambah, kurang, kali, bagi,
+  pangkat, modulo, akar_kuadrat) yang masing-masing menerima parameter dan
+  mengembalikan hasil (return). Terdapat penanganan error untuk pembagian/modulo nol
+  dan akar bilangan negatif.
+- Operasi Ilmiah: Menggunakan modul "math" untuk fungsi trigonometri (sin, cos,
+  tan), logaritma (log10), dan logaritma natural (ln). Input dalam derajat
+  dikonversi ke radian dengan math.radians() sebelum dihitung.
+- Ekspresi Berantai: Menggunakan eval() untuk mengevaluasi ekspresi matematika
+  yang diketik user. Simbol "^" diganti menjadi "**" agar Python mengenali pangkat.
+  Error ditangani dengan try/except.
+- Loop Utama: Program berjalan dalam loop "while True", user memilih menu (1-3)
+  atau 0 untuk keluar (break).
+
+
+2. soal2.py — Kalkulator Konversi Suhu
+----------------------------------------
+Tujuan: Konversi suhu 2 arah antar 4 skala (Celsius, Fahrenheit, Kelvin, Reaumur)
+ditambah tabel konversi dan klasifikasi suhu.
+
+Algoritma Utama:
+- Konversi 2-Langkah (Pivot Celsius):
+  Semua konversi dilakukan lewat Celsius sebagai perantara:
+  1. ke_celsius(nilai, dari)   -> konversi dari skala asal ke Celsius
+  2. dari_celsius(celsius, ke) -> konversi dari Celsius ke skala tujuan
+  Rumus konversi:
+    - Fahrenheit <-> Celsius : F = C x 9/5 + 32  |  C = (F - 32) x 5/9
+    - Kelvin <-> Celsius     : K = C + 273.15     |  C = K - 273.15
+    - Reaumur <-> Celsius    : R = C x 4/5        |  C = R x 5/4
+- Klasifikasi Suhu: Rantai if/elif/else berdasarkan Celsius:
+  <=0°C = Beku | <=15°C = Dingin | <=25°C = Normal | <=35°C = Panas | >35°C = Sangat Panas
+- Tabel Konversi: for loop + range(awal, akhir+1, step) untuk menampilkan
+  tabel semua skala secara bersamaan.
+
+
+3. soal3.py — Kalkulator Konversi Bilangan
+--------------------------------------------
+Tujuan: Konversi antar basis bilangan (Desimal, Biner, Oktal, Heksadesimal)
+dan operasi aritmatika pada basis non-desimal.
+
+Algoritma Utama:
+- Konversi Basis -> Desimal (Perpangkatan Posisional):
+  Setiap digit dikalikan basis dipangkatkan posisinya (dari kanan, mulai 0).
+  Contoh: 1011 (basis 2) = 1x2^3 + 0x2^2 + 1x2^1 + 1x2^0 = 8 + 0 + 2 + 1 = 11
+- Konversi Desimal -> Basis (Pembagian Beruntun):
+  Bilangan desimal dibagi terus oleh basis, sisa dikumpulkan, dibaca dari bawah ke atas.
+  Contoh: 11 / 2 = 5 sisa 1 -> 5 / 2 = 2 sisa 1 -> 2 / 2 = 1 sisa 0 -> 1 / 2 = 0 sisa 1
+  Baca dari bawah: 1011
+- Operasi Aritmatika Non-Desimal: Kedua bilangan dikonversi ke desimal -> dihitung
+  -> hasilnya dikembalikan ke basis asal.
+- Tampilan Langkah: Menunjukkan detail proses konversi agar user bisa memahami.
+
+
+═══════════════════════════════════════════════════════════════
+
+HALAMAN 2 - SOAL 4 DAN KONSEP UMUM
+=====================================
+
+4. soal4.py — Sistem Kalkulator Multi-Fungsi
+----------------------------------------------
+Tujuan: Menggabungkan semua kalkulator (Aritmatika + Suhu + Bilangan + IP Address)
+dalam satu program terintegrasi, dengan fitur riwayat dan export.
+
+Algoritma Utama:
+- Integrasi Modular: Menggabungkan algoritma dari soal0, soal2, dan soal3
+  ke dalam satu program besar dengan menu utama.
+- Validasi Input: Fungsi input_angka() dan input_pilihan() meminta input
+  berulang kali (loop while True) sampai input valid.
+- Kalkulator IP Address (Bonus):
+  1. Konversi IP dan prefix (/24) ke biner 32-bit
+  2. Subnet Mask = prefix jumlah '1' + sisanya '0'
+  3. Network Address = IP AND Subnet Mask (operasi bitwise per-bit)
+  4. Wildcard = kebalikan (inverse) Subnet Mask
+  5. Broadcast = Network OR Wildcard
+  6. Jumlah Host = 2^(32-prefix) - 2
+- Riwayat Perhitungan: List Python (riwayat = []), maks 10 entri.
+  Jika lebih dari 10, yang paling lama dihapus (pop(0)) -> algoritma FIFO/Queue.
+- Export ke File: open(path, "w") menulis riwayat ke file .txt.
+
+
+KONSEP PEMROGRAMAN YANG DIGUNAKAN
+===================================
+
+  Konsep                  | Penjelasan                                      | Dipakai di
+ -------------------------+--------------------------------------------------+---------------------
+  def (Fungsi)            | Memecah program menjadi blok-blok kecil          | Semua soal
+  return                  | Mengembalikan nilai dari fungsi                   | Semua soal
+  while True + break      | Loop tak terbatas sampai user keluar              | Semua soal
+  if/elif/else            | Percabangan logika berdasarkan kondisi            | Semua soal
+  for loop + range()      | Perulangan tabel dan iterasi digit                | soal2, soal3, soal4
+  try/except              | Penanganan error                                  | soal0, soal4
+  f-string                | Format string untuk menampilkan hasil            | Semua soal
+  input()                 | Meminta input dari user                           | Semua soal
+  math module             | Fungsi matematika (sqrt, sin, cos, log, dll)      | soal0, soal4
+  list + append/pop       | Menyimpan riwayat perhitungan                     | soal4
+  File I/O (open/write)   | Export hasil ke file .txt                         | soal4
+  datetime                | Mencatat waktu perhitungan                        | soal4
+  eval()                  | Mengevaluasi ekspresi matematika dari string       | soal0
+  Dictionary (dict)       | Menyimpan mapping data (basis, skala suhu)         | soal3, soal4
+  reversed()              | Membalik urutan iterasi                            | soal3, soal4
+  os module               | Mendapatkan path lokasi file                       | soal4

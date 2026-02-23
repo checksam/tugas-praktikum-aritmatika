@@ -1,0 +1,879 @@
+═══════════════════════════════════════════════════════════════
+ PENJELASAN SETIAP BARIS CODE
+ Praktikum Aritmatika - soal0.py, soal2.py, soal3.py, soal4.py
+═══════════════════════════════════════════════════════════════
+
+
+╔═══════════════════════════════════════════════════════════╗
+║                     SOAL 0 - soal0.py                    ║
+║                 KALKULATOR ARITMATIKA                    ║
+╚═══════════════════════════════════════════════════════════╝
+
+Baris 1:
+  import math
+  > Mengimpor modul "math" bawaan Python.
+  > Modul ini menyediakan fungsi matematika seperti sqrt(), sin(), cos(), tan(),
+  > log(), log10(), dan radians().
+
+───────────────────────────────────────────────────────────
+
+Baris 8-10: Fungsi Penjumlahan
+  def tambah(a, b):
+      hasil = a + b
+      return hasil
+  > "def tambah(a, b):" — Mendefinisikan fungsi bernama "tambah" dengan 2 parameter: a dan b.
+  > "hasil = a + b" — Variabel "hasil" menyimpan penjumlahan a + b.
+  > "return hasil" — Mengembalikan nilai "hasil" ke pemanggil fungsi.
+
+───────────────────────────────────────────────────────────
+
+Baris 12-14: Fungsi Pengurangan
+  def kurang(a, b):
+      hasil = a - b
+      return hasil
+  > Sama seperti "tambah", tapi menggunakan operator "-" untuk pengurangan.
+
+───────────────────────────────────────────────────────────
+
+Baris 16-18: Fungsi Perkalian
+  def kali(a, b):
+      hasil = a * b
+      return hasil
+  > Mengalikan a dengan b menggunakan operator "*".
+
+───────────────────────────────────────────────────────────
+
+Baris 20-26: Fungsi Pembagian (dengan penanganan error)
+  def bagi(a, b):
+      if b == 0:
+          return "Error: tidak bisa bagi dengan nol!"
+      hasil = a / b
+      return hasil
+  > "if b == 0:" — Mengecek apakah pembagi (b) adalah nol.
+  > Jika nol -> mengembalikan pesan error karena pembagian dengan nol tidak terdefinisi.
+  > "a / b" — Pembagian biasa (hasilnya float/desimal).
+
+───────────────────────────────────────────────────────────
+
+Baris 28-30: Fungsi Pangkat
+  def pangkat(a, b):
+      hasil = a ** b
+      return hasil
+  > "**" — Operator pangkat di Python. "a ** b" artinya a pangkat b.
+
+───────────────────────────────────────────────────────────
+
+Baris 32-36: Fungsi Modulo
+  def modulo(a, b):
+      if b == 0:
+          return "Error: tidak bisa modulo dengan nol!"
+      hasil = a % b
+      return hasil
+  > "%" — Operator modulo, menghasilkan sisa bagi. Contoh: 10 % 3 = 1.
+  > Sama seperti "bagi", ada pengecekan pembagian nol.
+
+───────────────────────────────────────────────────────────
+
+Baris 38-42: Fungsi Akar Kuadrat
+  def akar_kuadrat(a):
+      if a < 0:
+          return "Error: tidak bisa akar kuadrat bilangan negatif!"
+      hasil = math.sqrt(a)
+      return hasil
+  > "math.sqrt(a)" — Menghitung akar kuadrat dari a.
+  > Bilangan negatif tidak memiliki akar kuadrat real, jadi dicek dulu.
+
+───────────────────────────────────────────────────────────
+
+Baris 49-52: Fungsi Sinus
+  def sinus(a):
+      hasil = math.sin(math.radians(a))
+      return hasil
+  > "math.radians(a)" — Mengubah derajat ke radian (karena math.sin menerima radian).
+  > "math.sin()" — Menghitung nilai sinus dari sudut dalam radian.
+
+───────────────────────────────────────────────────────────
+
+Baris 54-56: Fungsi Cosinus
+  def cosinus(a):
+      hasil = math.cos(math.radians(a))
+      return hasil
+  > Sama seperti sinus, tapi menghitung cosinus.
+
+───────────────────────────────────────────────────────────
+
+Baris 58-60: Fungsi Tangen
+  def tangen(a):
+      hasil = math.tan(math.radians(a))
+      return hasil
+  > Menghitung tangen dari sudut yang diubah ke radian dulu.
+
+───────────────────────────────────────────────────────────
+
+Baris 62-66: Fungsi Logaritma (basis 10)
+  def logaritma(a):
+      if a <= 0:
+          return "Error: log hanya untuk bilangan positif!"
+      hasil = math.log10(a)
+      return hasil
+  > "math.log10(a)" — Logaritma basis 10. Log hanya terdefinisi untuk bilangan positif (>0).
+
+───────────────────────────────────────────────────────────
+
+Baris 68-72: Fungsi Logaritma Natural (ln)
+  def ln(a):
+      if a <= 0:
+          return "Error: ln hanya untuk bilangan positif!"
+      hasil = math.log(a)
+      return hasil
+  > "math.log(a)" — Logaritma natural (basis e = 2.718...).
+
+───────────────────────────────────────────────────────────
+
+Baris 79-88: Fungsi Ekspresi Berantai
+  def hitung_ekspresi(ekspresi):
+      ekspresi = ekspresi.replace("^", "**")
+      try:
+          hasil = eval(ekspresi)
+          return hasil
+      except ZeroDivisionError:
+          return "Error: tidak bisa bagi dengan nol!"
+      except:
+          return "Error: ekspresi tidak valid!"
+  > ".replace('^', '**')" — Mengganti karakter "^" menjadi "**" karena Python
+  > menggunakan "**" untuk pangkat, bukan "^".
+  > "eval(ekspresi)" — Mengevaluasi string sebagai ekspresi matematika Python.
+  > Python akan menghitung sesuai urutan prioritas operator (BODMAS/PEMDAS).
+  > "try/except" — Menangkap error jika ekspresi tidak valid atau terjadi pembagian nol.
+
+───────────────────────────────────────────────────────────
+
+Baris 95-103: Fungsi Tampilkan Menu
+  def tampilkan_menu():
+      print("=" * 30)
+      print("  === KALKULATOR ARITMATIKA ===")
+      print("=" * 30)
+      print("1. Operasi Dasar")
+      print("2. Operasi Ilmiah")
+      print("3. Ekspresi Berantai")
+      print("0. Keluar")
+      print("=" * 30)
+  > '"=" * 30' — Mengulang karakter "=" sebanyak 30 kali untuk membuat garis pemisah.
+  > Setiap print() mencetak satu baris menu ke layar.
+
+───────────────────────────────────────────────────────────
+
+Baris 110-146: Fungsi Menu Operasi Dasar
+  def menu_operasi_dasar():
+      print("\n--- OPERASI DASAR ---")
+      print("Pilih operator: +  -  *  /  ^  %  sqrt")
+      op = input("Operator: ")
+      if op == "sqrt" or op == "√":
+          a = float(input("Masukkan angka: "))
+          hasil = akar_kuadrat(a)
+          print(f"Hasil: sqrt({a}) = {hasil}")
+          return
+      a = float(input("Angka 1: "))
+      b = float(input("Angka 2: "))
+      if op == "+":
+          hasil = tambah(a, b)
+          print(f"Hasil: {a} + {b} = {hasil}")
+      elif op == "-":
+          ...  (pola sama untuk setiap operator)
+      else:
+          print("Operator tidak dikenal!")
+  > 'input("Operator: ")' — Meminta user memasukkan operator.
+  > "float(input(...))" — Mengubah input string menjadi bilangan float (desimal).
+  > 'if op == "sqrt" or op == "√":' — Jika operator adalah akar, hanya perlu 1 angka.
+  > "return" — Keluar dari fungsi lebih awal (setelah menghitung sqrt).
+  > Rantai "if/elif/else" — Memeriksa operator dan memanggil fungsi yang sesuai.
+  > 'f"Hasil: {a} + {b} = {hasil}"' — f-string untuk format output yang rapi.
+
+───────────────────────────────────────────────────────────
+
+Baris 153-176: Fungsi Menu Operasi Ilmiah
+  def menu_operasi_ilmiah():
+      print("\n--- OPERASI ILMIAH ---")
+      print("Pilih fungsi: sin  cos  tan  log  ln")
+      fungsi = input("Fungsi: ")
+      a = float(input("Masukkan angka: "))
+      if fungsi == "sin":
+          hasil = sinus(a)
+          print(f"Hasil: sin({a}) = {hasil}")
+      elif fungsi == "cos":
+          ...  (pola sama untuk setiap fungsi)
+      else:
+          print("Fungsi tidak dikenal!")
+  > Pola sama: input nama fungsi -> input angka -> panggil fungsi -> tampilkan hasil.
+
+───────────────────────────────────────────────────────────
+
+Baris 182-189: Fungsi Menu Ekspresi Berantai
+  def menu_ekspresi_berantai():
+      print("\n--- EKSPRESI BERANTAI ---")
+      print("Operator: + - * / ^ %")
+      print("Contoh  : 5 + 3 * 2 - 4 / 2")
+      ekspresi = input("Ekspresi: ")
+      hasil = hitung_ekspresi(ekspresi)
+      print(f"Hasil: {ekspresi} = {hasil}")
+  > User mengetik ekspresi lengkap (misal "5 + 3 * 2"), lalu hitung_ekspresi() meng-eval.
+
+───────────────────────────────────────────────────────────
+
+Baris 196-212: Program Utama (Loop)
+  while True:
+      tampilkan_menu()
+      pilihan = input("Pilih menu (0-3): ")
+      if pilihan == "1":
+          menu_operasi_dasar()
+      elif pilihan == "2":
+          menu_operasi_ilmiah()
+      elif pilihan == "3":
+          menu_ekspresi_berantai()
+      elif pilihan == "0":
+          print("Terima kasih! Program selesai.")
+          break
+      else:
+          print("Pilihan tidak valid!")
+      input("\nTekan Enter untuk lanjut...")
+  > "while True:" — Loop tanpa batas, program terus berjalan.
+  > "break" — Menghentikan loop saat user memilih 0 (keluar).
+  > 'input("\nTekan Enter untuk lanjut...")' — Memberi jeda sebelum menu muncul kembali.
+
+
+╔═══════════════════════════════════════════════════════════╗
+║                     SOAL 2 - soal2.py                    ║
+║                 KALKULATOR KONVERSI SUHU                 ║
+╚═══════════════════════════════════════════════════════════╝
+
+Baris 9-19: Fungsi ke_celsius()
+  def ke_celsius(nilai, dari):
+      if dari == "Celsius":
+          return nilai
+      elif dari == "Fahrenheit":
+          return (nilai - 32) * 5 / 9
+      elif dari == "Kelvin":
+          return nilai - 273.15
+      elif dari == "Reaumur":
+          return nilai * 5 / 4
+      else:
+          return None
+  > Mengonversi suhu dari skala apapun ke Celsius sebagai perantara.
+  > Rumus:
+  > - Fahrenheit -> Celsius: C = (F - 32) x 5/9
+  > - Kelvin -> Celsius: C = K - 273.15
+  > - Reaumur -> Celsius: C = R x 5/4
+  > "return None" — Jika skala tidak dikenali, kembalikan None.
+
+───────────────────────────────────────────────────────────
+
+Baris 23-33: Fungsi dari_celsius()
+  def dari_celsius(celsius, ke):
+      if ke == "Celsius":
+          return celsius
+      elif ke == "Fahrenheit":
+          return (celsius * 9 / 5) + 32
+      elif ke == "Kelvin":
+          return celsius + 273.15
+      elif ke == "Reaumur":
+          return celsius * 4 / 5
+      else:
+          return None
+  > Mengonversi suhu dari Celsius ke skala tujuan.
+  > Rumus:
+  > - Celsius -> Fahrenheit: F = C x 9/5 + 32
+  > - Celsius -> Kelvin: K = C + 273.15
+  > - Celsius -> Reaumur: R = C x 4/5
+
+───────────────────────────────────────────────────────────
+
+Baris 37-40: Fungsi konversi_suhu() (Fungsi Gabungan)
+  def konversi_suhu(nilai, dari, ke):
+      celsius = ke_celsius(nilai, dari)
+      hasil   = dari_celsius(celsius, ke)
+      return hasil
+  > Menggabungkan 2 langkah konversi:
+  > 1. Ubah dari skala asal -> Celsius (perantara)
+  > 2. Ubah dari Celsius -> skala tujuan
+
+───────────────────────────────────────────────────────────
+
+Baris 47-57: Fungsi klasifikasi_suhu()
+  def klasifikasi_suhu(celsius):
+      if celsius <= 0:
+          return "Beku"
+      elif celsius <= 15:
+          return "Dingin"
+      elif celsius <= 25:
+          return "Normal"
+      elif celsius <= 35:
+          return "Panas"
+      else:
+          return "Sangat Panas"
+  > Mengklasifikasikan suhu berdasarkan rentang Celsius.
+  > Rantai if/elif/else diperiksa dari atas ke bawah.
+  > Jika celsius sudah masuk kondisi di atas, tidak akan diperiksa lagi di bawah.
+
+───────────────────────────────────────────────────────────
+
+Baris 63-71: Fungsi simbol()
+  def simbol(skala):
+      if skala == "Celsius":    return "°C"
+      elif skala == "Fahrenheit": return "°F"
+      elif skala == "Kelvin":   return "K"
+      elif skala == "Reaumur":  return "°R"
+  > Mengembalikan simbol satuan suhu (contoh: "°C" untuk Celsius).
+
+───────────────────────────────────────────────────────────
+
+Baris 78-97: Fungsi pilih_skala()
+  def pilih_skala(pesan):
+      print(f"\n{pesan}")
+      print("1. Celsius")
+      print("2. Fahrenheit")
+      print("3. Kelvin")
+      print("4. Reaumur")
+      pilihan = input("Pilih (1-4): ")
+      if pilihan == "1":   return "Celsius"
+      elif pilihan == "2": return "Fahrenheit"
+      elif pilihan == "3": return "Kelvin"
+      elif pilihan == "4": return "Reaumur"
+      else:
+          print("Pilihan tidak valid!")
+          return None
+  > Menampilkan daftar skala suhu untuk dipilih user.
+  > Mengembalikan nama skala sebagai string, atau None jika pilihan tidak valid.
+
+───────────────────────────────────────────────────────────
+
+Baris 104-122: Menu Konversi Satuan
+  def menu_konversi_satuan():
+      dari = pilih_skala("Dari skala:")
+      if dari is None: return
+      ke = pilih_skala("Ke skala:")
+      if ke is None: return
+      nilai = float(input(f"\nMasukkan nilai ({simbol(dari)}): "))
+      hasil   = konversi_suhu(nilai, dari, ke)
+      celsius = ke_celsius(nilai, dari)
+      kelas   = klasifikasi_suhu(celsius)
+      print(f"\nHasil: {nilai}{simbol(dari)} = {round(hasil, 2)}{simbol(ke)}")
+      print(f"Klasifikasi: {kelas}")
+  > "if dari is None: return" — Jika pilihan tidak valid, keluar dari fungsi.
+  > "round(hasil, 2)" — Membulatkan hasil ke 2 angka di belakang koma.
+  > Setelah konversi, juga menampilkan klasifikasi suhu.
+
+───────────────────────────────────────────────────────────
+
+Baris 129-147: Menu Tabel Konversi
+  def menu_tabel_konversi():
+      awal  = int(input("Suhu awal  (°C): "))
+      akhir = int(input("Suhu akhir (°C): "))
+      step  = int(input("Step       (°C): "))
+      print(f"\n{'Celsius':>10} {'Fahrenheit':>12} ...")
+      print("-" * 58)
+      for c in range(awal, akhir + 1, step):
+          f = round(dari_celsius(c, "Fahrenheit"), 2)
+          k = round(dari_celsius(c, "Kelvin"), 2)
+          r = round(dari_celsius(c, "Reaumur"), 2)
+          kelas = klasifikasi_suhu(c)
+          print(f"{str(c)+'°C':>10} ...")
+  > "range(awal, akhir + 1, step)" — Menghasilkan deretan angka dari "awal" sampai "akhir"
+  > dengan jarak "step". "+1" karena range tidak menyertakan batas akhir.
+  > "{ :>10}" — Format alignment kanan dengan lebar 10 karakter agar tabel rapi.
+  > Setiap iterasi loop menghitung konversi ke semua skala dan menampilkan satu baris tabel.
+
+───────────────────────────────────────────────────────────
+
+Baris 153-174: Menu Klasifikasi Suhu
+  def menu_klasifikasi_suhu():
+      dari  = pilih_skala("Skala input:")
+      if dari is None: return
+      nilai   = float(input(f"Masukkan nilai ({simbol(dari)}): "))
+      celsius = ke_celsius(nilai, dari)
+      kelas   = klasifikasi_suhu(celsius)
+      print(f"\nSuhu   : {nilai}{simbol(dari)}")
+      print(f"Setara : {round(celsius, 2)}°C")
+      print(f"Kelas  : {kelas}")
+  > Mengonversi ke Celsius dulu, lalu mengklasifikasikan dan menampilkan hasilnya.
+
+───────────────────────────────────────────────────────────
+
+Baris 196-212: Program Utama
+  while True:
+      tampilkan_menu()
+      pilihan = input("Pilih (0-3): ")
+      if pilihan == "1":   menu_konversi_satuan()
+      elif pilihan == "2": menu_tabel_konversi()
+      elif pilihan == "3": menu_klasifikasi_suhu()
+      elif pilihan == "0":
+          print("Terima kasih! Program selesai.")
+          break
+      else: print("Pilihan tidak valid!")
+      input("\nTekan Enter untuk lanjut...")
+  > Loop utama persis sama polanya dengan soal0.py.
+
+
+╔═══════════════════════════════════════════════════════════╗
+║                     SOAL 3 - soal3.py                    ║
+║              KALKULATOR KONVERSI BILANGAN                ║
+╚═══════════════════════════════════════════════════════════╝
+
+Baris 6: Konstanta Digit
+  DIGIT = "0123456789ABCDEF"
+  > String berisi semua digit yang digunakan dalam basis hingga 16 (heksadesimal).
+  > Indeks ke-0 = '0', indeks ke-10 = 'A', indeks ke-15 = 'F'.
+
+───────────────────────────────────────────────────────────
+
+Baris 12-21: Fungsi ke_desimal() — Konversi Basis -> Desimal
+  def ke_desimal(nilai, basis):
+      nilai  = nilai.upper()
+      hasil  = 0
+      pangkat = 0
+      for digit in reversed(nilai):
+          hasil  += DIGIT.index(digit) * (basis ** pangkat)
+          pangkat += 1
+      return hasil
+  > "nilai.upper()" — Ubah huruf kecil ke besar (supaya 'a' menjadi 'A' untuk heks).
+  > "reversed(nilai)" — Membaca string dari kanan ke kiri (digit terkecil dulu).
+  > "DIGIT.index(digit)" — Mencari posisi karakter digit dalam string DIGIT.
+  >    Contoh: DIGIT.index('B') = 11.
+  > "basis ** pangkat" — Basis dipangkatkan posisi digit (dari 0 ke atas).
+  > Iterasi: Setiap digit x basis^posisi dijumlahkan ke "hasil".
+  > Contoh: "1011" basis 2:
+  >   1x2^0 + 1x2^1 + 0x2^2 + 1x2^3 = 1 + 2 + 0 + 8 = 11
+
+───────────────────────────────────────────────────────────
+
+Baris 28-39: Fungsi dari_desimal() — Desimal -> Basis
+  def dari_desimal(n, basis):
+      if n == 0:
+          return "0"
+      sisa_list = []
+      while n > 0:
+          sisa_list.append(DIGIT[n % basis])
+          n = n // basis
+      return "".join(reversed(sisa_list))
+  > Algoritma Pembagian Beruntun:
+  > "n % basis" — Sisa bagi -> disimpan ke list sebagai digit.
+  > "n // basis" — Pembagian integer (bulat ke bawah), hasilnya jadi n baru.
+  > "reversed(sisa_list)" — Balik urutan karena digit dikumpulkan dari belakang.
+  > '"".join(...)' — Gabungkan list karakter jadi satu string.
+  > Contoh: 11 ke basis 2:
+  >   11 % 2 = 1, 11 // 2 = 5  -> sisa: ['1']
+  >    5 % 2 = 1,  5 // 2 = 2  -> sisa: ['1','1']
+  >    2 % 2 = 0,  2 // 2 = 1  -> sisa: ['1','1','0']
+  >    1 % 2 = 1,  1 // 2 = 0  -> sisa: ['1','1','0','1']
+  >   Balik: "1011"
+
+───────────────────────────────────────────────────────────
+
+Baris 46-56: Tampilkan Langkah Pembagian Beruntun
+  def tampilkan_langkah_dari_desimal(n, basis):
+      nilai = n
+      lebar = len(str(nilai))
+      print("\nLangkah Konversi (pembagian beruntun):")
+      while nilai > 0:
+          sisa = nilai % basis
+          ket  = DIGIT[sisa] if basis == 16 else str(sisa)
+          print(f"  {str(nilai):<{lebar}} / {basis} = {nilai // basis:<{lebar}} sisa {ket}")
+          nilai = nilai // basis
+      print("  (Baca sisa dari bawah ke atas)")
+  > Mencetak langkah-langkah konversi secara visual.
+  > "DIGIT[sisa] if basis == 16 else str(sisa)" — Untuk heksadesimal, tampilkan huruf
+  > (A-F) alih-alih angka 10-15.
+  > "{..:<{lebar}}" — Format alignment kiri dengan lebar dinamis agar rata.
+
+───────────────────────────────────────────────────────────
+
+Baris 63-77: Tampilkan Langkah Perpangkatan
+  def tampilkan_langkah_ke_desimal(nilai, basis):
+      nilai   = nilai.upper()
+      panjang = len(nilai)
+      bagian  = []
+      total   = 0
+      print("\nLangkah Konversi (perpangkatan):")
+      for i, digit in enumerate(nilai):
+          pangkat = panjang - 1 - i
+          angka   = DIGIT.index(digit)
+          hasil   = angka * (basis ** pangkat)
+          print(f"  {digit} x {basis}^{pangkat} = {hasil}")
+          bagian.append(str(hasil))
+          total += hasil
+      print(f"  Total = {' + '.join(bagian)} = {total}")
+  > "enumerate(nilai)" — Memberikan indeks (i) dan karakter (digit) sekaligus.
+  > "pangkat = panjang - 1 - i" — Pangkat tertinggi di posisi paling kiri.
+  > "' + '.join(bagian)" — Menggabungkan komponen dengan ' + ' untuk tampilan.
+
+───────────────────────────────────────────────────────────
+
+Baris 84-89: Dictionary Basis
+  NAMA_BASIS = {
+      "1": ("Desimal",      10),
+      "2": ("Biner",         2),
+      "3": ("Oktal",         8),
+      "4": ("Heksadesimal", 16),
+  }
+  > Dictionary yang memetakan pilihan user ("1"-"4") ke tuple (nama, angka basis).
+
+───────────────────────────────────────────────────────────
+
+Baris 91-102: Fungsi pilih_basis()
+  def pilih_basis(pesan):
+      print(f"\n{pesan}")
+      print("1. Desimal      (basis 10)")
+      ...
+      pilihan = input("Pilih (1-4): ")
+      if pilihan in NAMA_BASIS:
+          return NAMA_BASIS[pilihan]
+      print("Pilihan tidak valid!")
+      return None, None
+  > "pilihan in NAMA_BASIS" — Mengecek apakah input user ada di dictionary.
+  > "return NAMA_BASIS[pilihan]" — Mengembalikan tuple (nama, basis).
+  > "return None, None" — Jika input tidak valid, kembalikan dua None.
+
+───────────────────────────────────────────────────────────
+
+Baris 105-141: Menu Konversi Antar Basis
+  def menu_konversi():
+      nama_dari, basis_dari = pilih_basis("Dari basis:")
+      if nama_dari is None: return
+      nama_ke, basis_ke = pilih_basis("Ke basis:")
+      if nama_ke is None: return
+      nilai = input(f"\nMasukkan nilai ({nama_dari}): ").upper().strip()
+
+      # Langkah 1: ubah ke desimal dulu
+      if nama_dari == "Desimal":
+          desimal = int(nilai)
+      else:
+          tampilkan_langkah_ke_desimal(nilai, basis_dari)
+          desimal = ke_desimal(nilai, basis_dari)
+
+      # Langkah 2: ubah desimal ke basis tujuan
+      if nama_ke == "Desimal":
+          hasil = str(desimal)
+      else:
+          tampilkan_langkah_dari_desimal(desimal, basis_ke)
+          hasil = dari_desimal(desimal, basis_ke)
+
+      print(f"\nHasil: {nilai} ({nama_dari}) = {hasil} ({nama_ke})")
+  > ".upper().strip()" — Ubah ke huruf besar + hapus spasi di awal/akhir.
+  > Alur 2 langkah: basis asal -> desimal -> basis tujuan.
+  > Jika sudah desimal, langkah tersebut dilewati.
+
+───────────────────────────────────────────────────────────
+
+Baris 148-200: Menu Aritmatika Basis Non-Desimal
+  def menu_aritmatika():
+      # ...pilih basis (Biner/Oktal/Heks)...
+      op = input("Operator (+ atau -): ").strip()
+      a = input(f"Bilangan pertama  ({nama}): ").upper().strip()
+      b = input(f"Bilangan kedua    ({nama}): ").upper().strip()
+
+      a_des = ke_desimal(a, basis)     # konversi ke desimal
+      b_des = ke_desimal(b, basis)     # konversi ke desimal
+
+      if op == "+":
+          hasil_des = a_des + b_des    # hitung di desimal
+      else:
+          hasil_des = a_des - b_des
+
+      hasil_str = ("-" if hasil_des < 0 else "") + dari_desimal(abs(hasil_des), basis)
+
+      # tampilkan column-wise
+      lebar = max(len(a), len(b), len(hasil_str))
+      print(f"    {a.zfill(lebar)}")
+      print(f"  {op} {b.zfill(lebar)}")
+      print(f"  {'─' * (lebar + 3)}")
+      print(f"    {hasil_str.zfill(lebar)}")
+  > Strategi: Konversi ke desimal -> hitung -> konversi balik.
+  > "abs(hasil_des)" — Nilai absolut untuk menangani hasil negatif.
+  > "zfill(lebar)" — Tambahkan nol di depan agar panjang sama (tampilan column-wise).
+  > "max(len(a), len(b), len(hasil_str))" — Lebar kolom = panjang terbesar.
+
+───────────────────────────────────────────────────────────
+
+Baris 217-231: Program Utama
+  while True:
+      tampilkan_menu()
+      pilihan = input("Pilih (0-2): ")
+      if pilihan == "1":   menu_konversi()
+      elif pilihan == "2": menu_aritmatika()
+      elif pilihan == "0":
+          print("Terima kasih! Program selesai.")
+          break
+      else: print("Pilihan tidak valid!")
+      input("\nTekan Enter untuk lanjut...")
+  > Loop utama dengan pola yang sama seperti soal sebelumnya.
+
+
+╔═══════════════════════════════════════════════════════════╗
+║                     SOAL 4 - soal4.py                    ║
+║             SISTEM KALKULATOR MULTI-FUNGSI               ║
+╚═══════════════════════════════════════════════════════════╝
+
+Baris 1-3: Import Modul
+  import math
+  import os
+  from datetime import datetime
+  > "math" — Untuk fungsi matematika (dipakai di sub-menu aritmatika).
+  > "os" — Untuk operasi file system (mendapat path folder script).
+  > "from datetime import datetime" — Mengimpor kelas datetime untuk mencatat waktu.
+
+───────────────────────────────────────────────────────────
+
+Baris 15-23: Sistem Riwayat
+  riwayat = []
+
+  def simpan_riwayat(kategori, keterangan, hasil):
+      waktu  = datetime.now().strftime("%H:%M:%S")
+      entri  = f"[{waktu}] {kategori}: {keterangan} = {hasil}"
+      riwayat.append(entri)
+      if len(riwayat) > 10:
+          riwayat.pop(0)
+  > "riwayat = []" — List kosong untuk menyimpan riwayat perhitungan.
+  > "datetime.now().strftime('%H:%M:%S')" — Mendapat waktu sekarang, format Jam:Menit:Detik.
+  > "riwayat.append(entri)" — Menambahkan entri baru ke akhir list.
+  > "riwayat.pop(0)" — Jika lebih dari 10 entri, hapus yang paling lama (indeks 0).
+  > Ini implementasi antrian sederhana (FIFO = First In First Out).
+
+───────────────────────────────────────────────────────────
+
+Baris 30-49: Validasi Input
+  def input_angka(pesan, tipe="float"):
+      while True:
+          try:
+              raw = input(pesan).strip()
+              if raw == "":
+                  print("  Input tidak boleh kosong!")
+                  continue
+              return int(raw) if tipe == "int" else float(raw)
+          except ValueError:
+              print("  Input harus berupa angka! Coba lagi.")
+
+  def input_pilihan(pesan, pilihan_valid):
+      while True:
+          p = input(pesan).strip()
+          if p in pilihan_valid:
+              return p
+          print(f"  Pilihan tidak valid! Masukkan: {', '.join(pilihan_valid)}")
+  > input_angka() — Loop terus sampai user memasukkan angka yang valid.
+  >   try/except ValueError menangkap error jika input bukan angka.
+  >   "continue" melanjutkan ke iterasi berikutnya (minta input ulang).
+  >   tipe="float" — Parameter default, bisa diubah ke "int" saat dipanggil.
+  > input_pilihan() — Loop terus sampai input ada di daftar pilihan_valid.
+  >   "', '.join(pilihan_valid)" — Menampilkan pilihan valid dipisah koma.
+
+───────────────────────────────────────────────────────────
+
+Baris 58-90: Menu Aritmatika (diperbaiki dari soal0)
+  def hitung_aritmatika(a, op, b):
+      if op == "+":   return a + b
+      elif op == "-": return a - b
+      elif op == "*": return a * b
+      elif op == "/":
+          if b == 0: return "Error: tidak bisa bagi dengan nol!"
+          return a / b
+      elif op == "^": return a ** b
+      elif op == "%":
+          if b == 0: return "Error: tidak bisa modulo dengan nol!"
+          return a % b
+
+  def menu_aritmatika():
+      a  = input_angka("Angka pertama : ")
+      op = input_pilihan("Operator      : ", ["+", "-", "*", "/", "^", "%"])
+      b  = input_angka("Angka kedua   : ")
+      hasil = hitung_aritmatika(a, op, b)
+      print(f"\nHasil: {a} {op} {b} = {hasil}")
+      if not isinstance(hasil, str):
+          simpan_riwayat("Aritmatika", f"{a} {op} {b}", hasil)
+  > Versi yang lebih ringkas dari soal0.py — semua operasi dalam satu fungsi.
+  > "isinstance(hasil, str)" — Mengecek apakah hasil adalah string (pesan error).
+  > Jika bukan error, simpan ke riwayat.
+
+───────────────────────────────────────────────────────────
+
+Baris 99-100: Konstanta Suhu
+  SKALA_SUHU = {"1": "Celsius", "2": "Fahrenheit", "3": "Kelvin", "4": "Reaumur"}
+  SIMBOL_SUHU = {"Celsius": "°C", "Fahrenheit": "°F", "Kelvin": "K", "Reaumur": "°R"}
+  > Menggunakan dictionary untuk mapping nomor pilihan -> nama skala dan nama -> simbol.
+
+───────────────────────────────────────────────────────────
+
+Baris 102-131: Fungsi Suhu (sama dengan soal2, lebih ringkas)
+  def ke_celsius(nilai, dari):
+      if dari == "Celsius":    return nilai
+      elif dari == "Fahrenheit": return (nilai - 32) * 5 / 9
+      elif dari == "Kelvin":   return nilai - 273.15
+      elif dari == "Reaumur":  return nilai * 5 / 4
+
+  def dari_celsius(celsius, ke):
+      if ke == "Celsius":    return celsius
+      elif ke == "Fahrenheit": return celsius * 9 / 5 + 32
+      elif ke == "Kelvin":   return celsius + 273.15
+      elif ke == "Reaumur":  return celsius * 4 / 5
+
+  def klasifikasi_suhu(celsius):
+      if celsius <= 0:   return "Beku"
+      elif celsius <= 15: return "Dingin"
+      elif celsius <= 25: return "Normal"
+      elif celsius <= 35: return "Panas"
+      else:               return "Sangat Panas"
+
+  def pilih_skala(pesan):
+      print(f"\n{pesan}")
+      for k, v in SKALA_SUHU.items():
+          print(f"{k}. {v}")
+      p = input_pilihan("Pilih (1-4): ", list(SKALA_SUHU.keys()))
+      return SKALA_SUHU[p]
+  > "for k, v in SKALA_SUHU.items():" — Iterasi key-value dari dictionary.
+  > "list(SKALA_SUHU.keys())" — Mengambil daftar key ("1","2","3","4") sebagai list.
+  > Fungsi konversi dan klasifikasi identik dengan soal2.py.
+
+───────────────────────────────────────────────────────────
+
+Baris 132-180: Menu Suhu (3 sub-menu)
+  def menu_suhu():
+      # (Konversi satuan, Tabel konversi, Klasifikasi suhu)
+      # Sama dengan soal2.py tapi menggunakan input_pilihan() untuk validasi
+      # dan simpan_riwayat() untuk menyimpan hasil
+  > Pola sama, perbedaannya:
+  > 1. Menggunakan input_pilihan() (validasi otomatis)
+  > 2. Setiap hasil disimpan ke riwayat via simpan_riwayat()
+
+───────────────────────────────────────────────────────────
+
+Baris 189-191: Konstanta Bilangan
+  DIGIT = "0123456789ABCDEF"
+  NAMA_BASIS = {"1": ("Desimal", 10), "2": ("Biner", 2),
+                "3": ("Oktal", 8),    "4": ("Heksadesimal", 16)}
+  > Sama dengan soal3.py.
+
+───────────────────────────────────────────────────────────
+
+Baris 211-213: Fungsi Validasi Basis (fitur baru di soal4)
+  def validasi_basis(nilai, basis):
+      return all(c in DIGIT[:basis] for c in nilai.upper())
+  > "DIGIT[:basis]" — Slicing: ambil karakter DIGIT dari indeks 0 sampai basis-1.
+  >   Contoh: basis 2 -> "01", basis 8 -> "01234567", basis 16 -> "0123456789ABCDEF".
+  > "all(...)" — True jika SEMUA karakter dalam "nilai" ada di digit yang valid.
+  > Fungsi ini memastikan input user sesuai dengan basis yang dipilih.
+
+───────────────────────────────────────────────────────────
+
+Baris 249-332: Menu Bilangan (Konversi + Aritmatika)
+  def menu_bilangan():
+      # Sub-menu 1: Konversi Antar Basis
+      #   - Dengan validasi input (while True loop)
+      #   - Simpan ke riwayat
+      # Sub-menu 2: Operasi Aritmatika
+      #   - Dengan validasi input
+      #   - Column-wise display
+      #   - Simpan ke riwayat
+  > Gabungan dari soal3.py tetapi:
+  > 1. Menggunakan validasi_basis() untuk memastikan input valid
+  > 2. Menggunakan while True loop untuk meminta input ulang jika tidak valid
+  > 3. Menyimpan hasil ke riwayat
+
+───────────────────────────────────────────────────────────
+
+Baris 341-426: Kalkulator IP Address (BONUS)
+
+  def ip_ke_biner(ip_str):
+      oktet = ip_str.strip().split(".")
+      return [dari_desimal(int(o), 2).zfill(8) for o in oktet]
+  > 'split(".")' — Memecah IP "192.168.1.1" menjadi list ["192","168","1","1"].
+  > "dari_desimal(int(o), 2).zfill(8)" — Konversi setiap oktet ke biner 8-bit.
+  >   .zfill(8) menambah nol di depan agar selalu 8 digit.
+
+  def validasi_ip(ip_str):
+      bagian = ip_str.strip().split(".")
+      if len(bagian) != 4: return False
+      for b in bagian:
+          if not b.isdigit(): return False
+          if not (0 <= int(b) <= 255): return False
+      return True
+  > Validasi: harus ada 4 bagian, masing-masing angka 0-255.
+
+  def menu_ip():
+      # Input IP + Prefix
+      # Hitung Subnet Mask:
+      mask_biner = "1" * prefix + "0" * (32 - prefix)
+      # Contoh prefix 24: "11111111111111111111111100000000"
+  > Subnet Mask: Prefix jumlah '1', sisanya '0'. /24 -> 24 x '1' + 8 x '0'.
+
+      # Hitung Network Address (AND bitwise):
+      net_biner = "".join("1" if ip_biner[i] == "1" and mask_biner[i] == "1" else "0"
+                          for i in range(32))
+  > Network Address: Operasi AND per-bit antara IP dan Mask.
+  > Jika keduanya '1' -> hasil '1', selain itu -> '0'.
+
+      # Hitung Broadcast (OR bitwise):
+      wild_biner = "".join("0" if b == "1" else "1" for b in mask_biner)
+      broad_biner = "".join("1" if net_biner[i] == "1" or wild_biner[i] == "1" else "0"
+                            for i in range(32))
+  > Wildcard: Kebalikan (NOT) dari Subnet Mask ('1' <-> '0').
+  > Broadcast: Operasi OR antara Network dan Wildcard.
+  > Jika salah satu '1' -> hasil '1'.
+
+      # Jumlah Host:
+      jumlah_host = max(0, (2 ** (32 - prefix)) - 2)
+  > Jumlah Host: 2^(32-prefix) - 2 (dikurangi alamat network dan broadcast).
+
+───────────────────────────────────────────────────────────
+
+Baris 433-476: Menu Riwayat dan Export
+
+  def menu_riwayat():
+      if not riwayat:
+          print("  Belum ada riwayat perhitungan.")
+          return
+      for i, entri in enumerate(riwayat, 1):
+          print(f"  {i:>2}. {entri}")
+  > "enumerate(riwayat, 1)" — Iterasi dengan penomoran mulai dari 1.
+  > "{i:>2}" — Format alignment kanan lebar 2 karakter.
+
+  def menu_export():
+      nama_file = input("Nama file (Enter = 'hasil_kalkulator.txt'): ").strip()
+      if nama_file == "":
+          nama_file = "hasil_kalkulator.txt"
+
+      folder = os.path.dirname(os.path.abspath(__file__))
+      path   = os.path.join(folder, nama_file)
+
+      with open(path, "w", encoding="utf-8") as f:
+          f.write("=" * 50 + "\n")
+          f.write("  SISTEM KALKULATOR MULTI-FUNGSI\n")
+          # ...tulis riwayat...
+  > "os.path.abspath(__file__)" — Path absolut file script yang sedang berjalan.
+  > "os.path.dirname(...)" — Ambil folder dari path file.
+  > "os.path.join(folder, nama_file)" — Gabungkan folder + nama file.
+  > 'open(path, "w", encoding="utf-8")' — Buka file untuk ditulis, encoding UTF-8.
+  > "with ... as f:" — Context manager, file otomatis ditutup setelah selesai.
+
+───────────────────────────────────────────────────────────
+
+Baris 483-517: Menu Utama dan Program Utama
+  def tampilkan_menu():
+      print("\n+======================================+")
+      print("|   SISTEM KALKULATOR MULTI-FUNGSI     |")
+      print("+======================================+")
+      # ...daftar menu...
+
+  while True:
+      tampilkan_menu()
+      pilihan = input_pilihan("Pilih menu (0-6): ", ["0","1","2","3","4","5","6"])
+      if pilihan == "1":   menu_aritmatika()
+      elif pilihan == "2": menu_suhu()
+      elif pilihan == "3": menu_bilangan()
+      elif pilihan == "4": menu_ip()
+      elif pilihan == "5": menu_riwayat()
+      elif pilihan == "6": menu_export()
+      elif pilihan == "0":
+          print("\nTerima kasih! Program selesai.")
+          break
+      input("\nTekan Enter untuk lanjut...")
+  > Karakter khusus digunakan untuk border menu yang rapi (box-drawing characters).
+  > "input_pilihan(..., ['0'..'6'])" — Menggunakan validasi input dari fungsi helper.
+  > Pola loop utama sama, tapi dengan lebih banyak pilihan menu (0-6).
+  > Setiap menu memanggil fungsi terpisah -> ini disebut MODULAR PROGRAMMING.

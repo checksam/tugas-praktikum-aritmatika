@@ -1,0 +1,552 @@
+═══════════════════════════════════════════════════════════════
+ DOKUMENTASI FLOWCHART ALUR PROGRAM
+ Praktikum Aritmatika - soal0.py, soal2.py, soal3.py, soal4.py
+═══════════════════════════════════════════════════════════════
+
+
+═══════════════════════════════════════════
+ KETERANGAN BENTUK-BENTUK SIMBOL FLOWCHART
+═══════════════════════════════════════════
+
+Berikut adalah simbol-simbol standar yang digunakan dalam flowchart:
+
+
+1. TERMINATOR (Oval / Rounded Rectangle)
+   ─────────────────────────────────────
+   Bentuk  : Persegi panjang dengan sudut membulat
+   Fungsi  : Menandakan AWAL (MULAI/START) atau AKHIR (SELESAI/END) program
+   Contoh  :
+            ╭─────────────────╮
+            │     MULAI       │
+            ╰─────────────────╯
+
+            ╭─────────────────╮
+            │    SELESAI      │
+            ╰─────────────────╯
+
+
+2. PROSES (Rectangle / Persegi Panjang)
+   ────────────────────────────────────
+   Bentuk  : Persegi panjang biasa
+   Fungsi  : Menandakan langkah PEMROSESAN atau PERHITUNGAN
+             (operasi, assignment variabel, pemanggilan fungsi)
+   Contoh  :
+            ┌─────────────────┐
+            │ hasil = a + b   │
+            │ return hasil    │
+            └─────────────────┘
+
+            ┌─────────────────┐
+            │ import math     │
+            └─────────────────┘
+
+
+3. KEPUTUSAN / DECISION (Diamond / Belah Ketupat)
+   ───────────────────────────────────────────────
+   Bentuk  : Belah ketupat (diamond)
+   Fungsi  : Menandakan PERCABANGAN berdasarkan kondisi (if/elif/else)
+             Memiliki minimal 2 cabang: Ya (True) dan Tidak (False)
+   Contoh  :
+                 /\
+                /  \
+               / b  \
+              / ==0? \     Ya
+              \      / ─────────► "Error!"
+               \    /
+                \  /    Tidak
+                 \/  ─────────► lanjut hitung
+                                      
+   Bentuk ASCII yang digunakan di dokumen ini:
+            ┌──────────┐
+            │  b == 0? │ ──── Ya ──── "Error!"
+            └────┬─────┘
+                 │ Tidak
+                 ▼
+
+
+4. INPUT / OUTPUT (Parallelogram / Jajaran Genjang)
+   ─────────────────────────────────────────────────
+   Bentuk  : Jajaran genjang (miring)
+   Fungsi  : Menandakan proses INPUT (menerima data dari user)
+             atau OUTPUT (menampilkan hasil ke layar)
+   Contoh  :
+              ╱─────────────────╲
+             ╱  Input: angka     ╲
+            ╱─────────────────────╲
+
+              ╱──────────────────╲
+             ╱  Output: "Hasil:" ╲
+            ╱────────────────────╲
+
+   Bentuk ASCII yang digunakan di dokumen ini:
+            ┌──────────────────┐
+            │  Input Pilihan   │  <-- mewakili input
+            └──────────────────┘
+
+            ┌──────────────────┐
+            │ Tampilkan Hasil  │  <-- mewakili output
+            └──────────────────┘
+
+
+5. PREDEFINED PROCESS / SUB-PROGRAM (Rectangle dengan garis ganda)
+   ────────────────────────────────────────────────────────────────
+   Bentuk  : Persegi panjang dengan garis vertikal ganda di kiri-kanan
+   Fungsi  : Menandakan pemanggilan FUNGSI atau SUB-PROGRAM yang sudah
+             didefinisikan di tempat lain
+   Contoh  :
+            ┌──┬──────────────┬──┐
+            │  │ ke_celsius() │  │
+            └──┴──────────────┴──┘
+
+   Bentuk ASCII yang digunakan di dokumen ini:
+            ┌───────────────────┐
+            │ menu_aritmatika() │  <-- pemanggilan fungsi
+            └───────────────────┘
+
+
+6. GARIS ALUR / FLOW LINE (Arrow / Panah)
+   ───────────────────────────────────────
+   Bentuk  : Garis dengan panah di ujungnya
+   Fungsi  : Menunjukkan ARAH ALUR program dari satu langkah ke langkah berikutnya
+   Contoh  :
+            │      (garis vertikal ke bawah)
+            ▼      (panah ke bawah)
+            ──────► (panah ke kanan)
+            ◄────── (panah ke kiri / loop balik)
+
+
+7. CONNECTOR / PENGHUBUNG (Lingkaran Kecil)
+   ─────────────────────────────────────────
+   Bentuk  : Lingkaran kecil
+   Fungsi  : Menghubungkan flowchart yang terputus (misal pindah halaman)
+   Contoh  :
+            ○      atau      (A)
+
+
+8. PREPARATION / PERSIAPAN (Hexagon / Segi Enam)
+   ──────────────────────────────────────────────
+   Bentuk  : Segi enam
+   Fungsi  : Menandakan langkah PERSIAPAN, seperti inisialisasi variabel,
+             deklarasi, atau pengaturan awal loop
+   Contoh  :
+            ╱────────────────╲
+           │  riwayat = []    │
+            ╲────────────────╱
+
+
+9. DOCUMENT / DOKUMEN (Rectangle dengan gelombang bawah)
+   ─────────────────────────────────────────────────────
+   Bentuk  : Persegi panjang dengan sisi bawah bergelombang
+   Fungsi  : Menandakan OUTPUT ke FILE atau DOKUMEN
+   Contoh  :
+            ┌──────────────────┐
+            │ Export ke .txt   │
+            │ (tulis riwayat)  │
+            └~~~~~~~~~~~~~~~~~~┘
+
+
+═══════════════════════════════════════════
+ RINGKASAN SIMBOL DALAM TABEL
+═══════════════════════════════════════════
+
+  No │ Bentuk                 │ Nama             │ Fungsi
+  ───┼────────────────────────┼──────────────────┼──────────────────────────────
+   1 │ Oval / Rounded Rect    │ Terminator       │ Mulai / Selesai
+   2 │ Persegi Panjang        │ Proses           │ Perhitungan / Operasi
+   3 │ Belah Ketupat          │ Keputusan        │ Percabangan (if/else)
+   4 │ Jajaran Genjang        │ Input/Output     │ Input dari user / Output
+   5 │ Rect + Garis Ganda     │ Sub-Program      │ Pemanggilan fungsi
+   6 │ Garis + Panah          │ Flow Line        │ Arah alur program
+   7 │ Lingkaran Kecil        │ Connector        │ Penghubung flowchart
+   8 │ Segi Enam              │ Preparation      │ Inisialisasi / persiapan
+   9 │ Rect + Gelombang Bawah │ Document         │ Output ke file/dokumen
+
+  CATATAN:
+  - Dalam dokumen ini, karena keterbatasan teks (ASCII), semua bentuk
+    digambarkan menggunakan kotak (┌─┐ └─┘). Namun dalam menggambar
+    flowchart sesungguhnya (di kertas/software), gunakan bentuk yang benar.
+  - Software untuk menggambar flowchart: draw.io, Lucidchart, Visio, Canva
+
+═══════════════════════════════════════════════════════════════
+
+
+═══════════════════════════════════════════
+ FLOWCHART 1: soal0.py (Kalkulator Aritmatika)
+═══════════════════════════════════════════
+
+   ┌─────────────────┐
+   │     MULAI       │
+   └────────┬────────┘
+            ▼
+   ┌─────────────────┐
+   │  import math     │
+   └────────┬────────┘
+            ▼
+   ┌─────────────────┐◄──────────────────────────────┐
+   │ Tampilkan Menu  │                                │
+   │ (1-3, 0=Keluar) │                                │
+   └────────┬────────┘                                │
+            ▼                                         │
+   ┌─────────────────┐                                │
+   │  Input Pilihan  │                                │
+   └────────┬────────┘                                │
+            ▼                                         │
+      ┌─────────┐    Ya                               │
+      │ pil==0? ├────────►  "Terima kasih!" -> SELESAI│
+      └────┬────┘                                     │
+           │ Tidak                                    │
+           ▼                                          │
+      ┌─────────┐    Ya    ┌───────────────────┐      │
+      │ pil==1? ├─────────►│ OPERASI DASAR     │──────┤
+      └────┬────┘          │ Input operator    │      │
+           │               │ Input angka       │      │
+           │               │ Hitung & tampilkan│      │
+           │               └───────────────────┘      │
+           ▼                                          │
+      ┌─────────┐    Ya    ┌───────────────────┐      │
+      │ pil==2? ├─────────►│ OPERASI ILMIAH    │──────┤
+      └────┬────┘          │ Input fungsi      │      │
+           │               │ Input angka       │      │
+           │               │ Hitung & tampilkan│      │
+           │               └───────────────────┘      │
+           ▼                                          │
+      ┌─────────┐    Ya    ┌───────────────────┐      │
+      │ pil==3? ├─────────►│ EKSPRESI BERANTAI │──────┤
+      └────┬────┘          │ Input ekspresi    │      │
+           │               │ eval() -> hasil   │      │
+           │               └───────────────────┘      │
+           ▼                                          │
+   ┌─────────────────┐                                │
+   │ "Pilihan tidak  │                                │
+   │  valid!"        │────────────────────────────────┘
+   └─────────────────┘
+
+
+FLOWCHART DETAIL: Operasi Dasar (sub-proses)
+---------------------------------------------
+
+   ┌─────────────────┐
+   │ Input Operator  │
+   │ (+,-,*,/,^,%,v) │
+   └────────┬────────┘
+            ▼
+      ┌──────────┐    Ya    ┌────────────────┐
+      │ op==v ?  ├─────────►│ Input 1 angka  │
+      └────┬─────┘          │ akar_kuadrat() │
+           │ Tidak          │ Tampilkan      │
+           ▼                └────────────────┘
+   ┌─────────────────┐
+   │ Input 2 angka   │
+   │ (Angka 1 & 2)   │
+   └────────┬────────┘
+            ▼
+      ┌──────────┐ +   -> tambah(a,b)
+      │ cek op?  │ -   -> kurang(a,b)
+      │          │ *   -> kali(a,b)
+      │          │ /   -> bagi(a,b) -> cek b==0?
+      │          │ ^   -> pangkat(a,b)
+      │          │ %   -> modulo(a,b) -> cek b==0?
+      └──────────┘
+            ▼
+   ┌─────────────────┐
+   │ Tampilkan Hasil │
+   └─────────────────┘
+
+
+═══════════════════════════════════════════
+ FLOWCHART 2: soal2.py (Kalkulator Suhu)
+═══════════════════════════════════════════
+
+   ┌─────────────────┐
+   │     MULAI       │
+   └────────┬────────┘
+            ▼
+   ┌─────────────────┐◄──────────────────────────────┐
+   │ Tampilkan Menu  │                                │
+   │ (1-3, 0=Keluar) │                                │
+   └────────┬────────┘                                │
+            ▼                                         │
+      ┌─────────┐   Ya                                │
+      │ pil==0? ├──────► "Terima kasih!" -> SELESAI   │
+      └────┬────┘                                     │
+           │ Tidak                                    │
+           ▼                                          │
+      ┌─────────┐   Ya    ┌───────────────────────┐   │
+      │ pil==1? ├────────►│ KONVERSI SATUAN       │───┤
+      └────┬────┘         │ Pilih skala asal      │   │
+           │              │ Pilih skala tujuan     │   │
+           │              │ Input nilai            │   │
+           │              │ ke_celsius() ->        │   │
+           │              │ dari_celsius() -> hasil│   │
+           │              │ klasifikasi_suhu()     │   │
+           │              │ Tampilkan hasil+kelas  │   │
+           │              └───────────────────────┘   │
+           ▼                                          │
+      ┌─────────┐   Ya    ┌───────────────────────┐   │
+      │ pil==2? ├────────►│ TABEL KONVERSI        │───┤
+      └────┬────┘         │ Input awal,akhir,step │   │
+           │              │ for c in range():     │   │
+           │              │   hitung F, K, R      │   │
+           │              │   klasifikasi         │   │
+           │              │   cetak baris tabel   │   │
+           │              └───────────────────────┘   │
+           ▼                                          │
+      ┌─────────┐   Ya    ┌───────────────────────┐   │
+      │ pil==3? ├────────►│ KLASIFIKASI SUHU      │───┤
+      └────┬────┘         │ Pilih skala           │   │
+           │              │ Input nilai            │   │
+           │              │ ke_celsius()           │   │
+           │              │ klasifikasi_suhu()     │   │
+           │              │ Tampilkan kelas        │   │
+           │              └───────────────────────┘   │
+           ▼                                          │
+   ┌─────────────────┐                                │
+   │ "Pilihan tidak  │                                │
+   │  valid!"        │────────────────────────────────┘
+   └─────────────────┘
+
+
+FLOWCHART DETAIL: Konversi Suhu 2-Langkah
+-------------------------------------------
+
+   ┌──────────────┐     ┌───────────────┐     ┌──────────────┐
+   │ Skala Asal   │────►│   CELSIUS     │────►│ Skala Tujuan │
+   │ (F / K / R)  │     │  (perantara)  │     │ (F / K / R)  │
+   └──────────────┘     └───────────────┘     └──────────────┘
+     ke_celsius()          nilai Celsius        dari_celsius()
+
+
+═══════════════════════════════════════════
+ FLOWCHART 3: soal3.py (Konversi Bilangan)
+═══════════════════════════════════════════
+
+   ┌─────────────────┐
+   │     MULAI       │
+   └────────┬────────┘
+            ▼
+   ┌─────────────────┐◄──────────────────────────────┐
+   │ Tampilkan Menu  │                                │
+   │ (1-2, 0=Keluar) │                                │
+   └────────┬────────┘                                │
+            ▼                                         │
+      ┌─────────┐   Ya                                │
+      │ pil==0? ├──────► "Terima kasih!" -> SELESAI   │
+      └────┬────┘                                     │
+           │ Tidak                                    │
+           ▼                                          │
+      ┌─────────┐   Ya    ┌───────────────────────┐   │
+      │ pil==1? ├────────►│ KONVERSI ANTAR BASIS  │───┤
+      └────┬────┘         │ (lihat detail bawah)  │   │
+           │              └───────────────────────┘   │
+           ▼                                          │
+      ┌─────────┐   Ya    ┌───────────────────────┐   │
+      │ pil==2? ├────────►│ OPERASI ARITMATIKA    │───┤
+      └────┬────┘         │ (lihat detail bawah)  │   │
+           │              └───────────────────────┘   │
+           ▼                                          │
+   ┌─────────────────┐                                │
+   │ "Pilihan tidak  │                                │
+   │  valid!"        │────────────────────────────────┘
+   └─────────────────┘
+
+
+FLOWCHART DETAIL: Konversi Antar Basis
+----------------------------------------
+
+   ┌──────────────────┐
+   │ Pilih Basis Asal │
+   │ (Des/Bin/Okt/Hex)│
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Pilih Basis Tujuan│
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │   Input Nilai     │
+   └────────┬─────────┘
+            ▼
+      ┌───────────┐   Ya
+      │ dari ==   ├──────► desimal = int(nilai)
+      │ Desimal?  │
+      └─────┬─────┘
+            │ Tidak
+            ▼
+   ┌──────────────────┐
+   │ Langkah perkalian│  (tampilkan perpangkatan)
+   │ ke_desimal()     │
+   └────────┬─────────┘
+            ▼
+      ┌───────────┐   Ya
+      │ ke ==     ├──────► hasil = str(desimal)
+      │ Desimal?  │
+      └─────┬─────┘
+            │ Tidak
+            ▼
+   ┌──────────────────┐
+   │ Langkah pembagian│  (tampilkan pembagian beruntun)
+   │ dari_desimal()   │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Tampilkan Hasil  │
+   └──────────────────┘
+
+
+FLOWCHART DETAIL: Algoritma Pembagian Beruntun (Desimal -> Basis)
+------------------------------------------------------------------
+
+   ┌──────────────────┐
+   │ n = bilangan     │
+   │ sisa_list = []   │
+   └────────┬─────────┘
+            ▼
+      ┌───────────┐    Tidak    ┌──────────────────────┐
+      │  n > 0 ?  ├───────────►│ Balik sisa_list      │
+      └─────┬─────┘            │ Gabung jadi string   │
+            │ Ya               │ -> HASIL             │
+            ▼                  └──────────────────────┘
+   ┌──────────────────┐
+   │ sisa = n % basis │
+   │ simpan ke list   │
+   │ n = n // basis   │
+   └────────┬─────────┘
+            │
+            └──────► (kembali ke pengecekan n > 0)
+
+
+═══════════════════════════════════════════
+ FLOWCHART 4: soal4.py (Multi-Fungsi)
+═══════════════════════════════════════════
+
+   ┌─────────────────┐
+   │     MULAI       │
+   └────────┬────────┘
+            ▼
+   ┌─────────────────┐
+   │ import modul    │
+   │ riwayat = []    │
+   └────────┬────────┘
+            ▼
+   ┌─────────────────┐◄──────────────────────────────────────┐
+   │ Tampilkan Menu  │                                        │
+   │ ╔═══════════╗   │                                        │
+   │ ║ 1.Aritm   ║   │                                        │
+   │ ║ 2.Suhu    ║   │                                        │
+   │ ║ 3.Bilangan║   │                                        │
+   │ ║ 4.IP Addr ║   │                                        │
+   │ ║ 5.Riwayat ║   │                                        │
+   │ ║ 6.Export  ║   │                                        │
+   │ ║ 0.Keluar  ║   │                                        │
+   │ ╚═══════════╝   │                                        │
+   └────────┬────────┘                                        │
+            ▼                                                 │
+   ┌─────────────────┐                                        │
+   │  Input Pilihan  │ (validasi: hanya 0-6)                  │
+   └────────┬────────┘                                        │
+            ▼                                                 │
+    pil==1 -> menu_aritmatika() -> simpan_riwayat() ──────────┤
+    pil==2 -> menu_suhu()       -> simpan_riwayat() ──────────┤
+    pil==3 -> menu_bilangan()   -> simpan_riwayat() ──────────┤
+    pil==4 -> menu_ip()         -> simpan_riwayat() ──────────┤
+    pil==5 -> menu_riwayat()    (tampilkan list)    ──────────┤
+    pil==6 -> menu_export()     (tulis ke .txt)     ──────────┤
+    pil==0 -> "Terima kasih!" -> SELESAI                      │
+                                                              │
+   ┌─────────────────┐                                        │
+   │ "Tekan Enter    │                                        │
+   │  untuk lanjut"  │────────────────────────────────────────┘
+   └─────────────────┘
+
+
+FLOWCHART DETAIL: Riwayat & Export
+------------------------------------
+
+   SIMPAN RIWAYAT:
+   ┌──────────────────┐
+   │ simpan_riwayat() │
+   │ waktu = now()    │
+   │ entri = format   │
+   │ riwayat.append() │
+   └────────┬─────────┘
+            ▼
+      ┌────────────┐   Ya    ┌────────────┐
+      │ len > 10?  ├────────►│ pop(0)     │ (hapus yg paling lama)
+      └────────────┘         └────────────┘
+
+   EXPORT KE FILE:
+   ┌──────────────────┐
+   │  menu_export()   │
+   └────────┬─────────┘
+            ▼
+      ┌────────────┐   Ya    ┌────────────┐
+      │ riwayat    ├────────►│ "Belum ada │
+      │ kosong?    │         │  riwayat!" │
+      └─────┬──────┘         └────────────┘
+            │ Tidak
+            ▼
+   ┌──────────────────┐
+   │ Input nama file  │
+   │ (default: hasil  │
+   │ _kalkulator.txt) │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ open(file, "w")  │
+   │ tulis header     │
+   │ tulis riwayat    │
+   │ close file       │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ "File berhasil   │
+   │  disimpan!"      │
+   └──────────────────┘
+
+
+FLOWCHART DETAIL: Kalkulator IP Address
+-----------------------------------------
+
+   ┌──────────────────┐
+   │  Input IP Address│ (validasi: 4 oktet, 0-255)
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Input Prefix /n  │ (validasi: 0-32)
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Hitung Subnet    │
+   │ Mask = '1' x n + │
+   │ '0' x (32-n)     │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ IP ke Biner 32bit│
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Network = IP AND │
+   │ SubnetMask       │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Wildcard = NOT   │
+   │ SubnetMask       │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Broadcast =      │
+   │ Network OR       │
+   │ Wildcard         │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Host = 2^(32-n)  │
+   │         - 2      │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │ Tampilkan Semua  │
+   │ Hasil Analisis   │
+   └──────────────────┘
